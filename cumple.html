@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Mami</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    color: #4a1c40;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 30px;
+    font-size: clamp(2em, 6vw, 3em);
+}
+
+p {
+    font-size: 1.1em;
+    max-width: 90%;
+    margin: 20px auto;
+    line-height: 1.6;
+}
+
+.contenedor {
+    margin-top: 20px;
+    padding: 0 10px;
+}
+
+img {
+    width: 90%;
+    max-width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    margin: 20px 0;
+}
+
+button {
+    background-color: #c94b7c;
+    color: white;
+    border: none;
+    padding: 15px 22px;
+    font-size: 1em;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 8px;
+    width: min(260px, 90%);
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    background-color: #a63a65;
+    transform: scale(1.05);
+}
+
+/* 🌸 MENSAJE ESPECIAL */
+.mensaje-box {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,221,225,0.96);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    padding: 10px;
+}
+
+.mensaje-contenido {
+    background: white;
+    width: 100%;
+    max-width: 700px;
+    max-height: 85vh;
+    padding: 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: aparecer 0.5s ease;
+}
+
+.mensaje-contenido p {
+    font-size: 1.05em;
+    text-align: left;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.cerrar-mensaje {
+    position: sticky;
+    top: 0;
+    text-align: right;
+    font-size: 22px;
+    cursor: pointer;
+    color: #c94b7c;
+    font-weight: bold;
+    background: white;
+    padding-bottom: 10px;
+}
+
+/* 💖 CORAZONES */
+.corazon {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: flotar 6s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes flotar {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* 📸 GALERÍA */
+.galeria-recuerdos {
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(255,105,180,0.6);
+}
+
+.galeria-recuerdos img {
+    width: 100%;
+    animation: fade 1.5s ease-in-out;
+}
+
+@keyframes fade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* 🔔 NOTIFICACIÓN */
+.notificacion {
+    position: fixed;
+    bottom: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    background: #fff;
+    padding: 18px 40px 18px 18px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    display: none;
+    max-width: 90%;
+    z-index: 20;
+}
+
+.cerrar {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #c94b7c;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 ¡Feliz Cumpleaños, Mami! 🎂</h1>
+
+<p>
+Hoy celebramos la vida de la mujer que nos enseñó a amar  
+y a nunca rendirnos. 💕
+</p>
+
+<div class="contenedor">
+    <img src="mami.jpg" alt="Mami">
+    <br>
+    <button onclick="abrirMensaje()">💖 Ver mensaje especial</button>
+    <button onclick="mostrarSorpresa()">🎁 Sorpresa</button>
+</div>
+
+<!-- 💌 MENSAJE -->
+<div id="mensajeBox" class="mensaje-box">
+    <div class="mensaje-contenido">
+        <div class="cerrar-mensaje" onclick="cerrarMensaje()">✖</div>
+        <p id="textoMensaje"></p>
+
+        <div class="galeria-recuerdos">
+            <img id="fotoGaleria" src="mami1.jpg">
+        </div>
+    </div>
+</div>
+
+<!-- 🔔 NOTIFICACIÓN -->
+<div id="notificacion" class="notificacion">
+    <span class="cerrar" onclick="cerrarNotificacion()">✖</span>
+    <span id="textoNotificacion"></span>
+</div>
+
+<script>
+const mensajeCompleto = `Mami:
+El día de hoy quiero desearte un feliz cumpleaños.
+Hoy quiero celebrar la gran mujer que eres y todas las increibles cualidades que posees, tu gran fuerza y valentía para afrontar todas las cosas y problemas que aparecen en tu camino, tu gran inteligencia y capacidad de aprender del mundo y de cada obstaculo que sobrepasas la gran habilidad que tienes para lograr que cualquier pequeño momento se vuelva especial y unico, como a pesar de tener un corazón tan sensible y lleno de ternura nunca te dejas caer por nada y aunqye te caigas mil veces puedes levantarte otras mil con la cabeza en alto y lista para lo que venga.
+Quiero agradecerte por cada consejo, por cada platica, por cada regaño; porque se que aunque muchas veces no me guste lo haces porque quieres verme bien y que logre muchas cosas.
+Gracias por ser esa mujer fuerte que nos impulsa a que hagamos todo lo que nos propongamos de la mejor manera que nos sea posible.
+Gracias por enseñarme desde leer, hasta esas cosas tan invaluables para saber como afrontar la vida, y aunque se que a veces no sabes que hacer, te abrumas y te dejas caer por las cosas que pasan, nunca te quedas ahí siempre buscas la manera de salir adelante, quiero que sepas que te admiro demasiado por todo lo que has cargado solita para sacarnos adelante de la mejor manera que has podido; porque se que tu vida y todo lo que has llevado no es facil, simepre has estado para nosotros, apoyandonos e impulsandonos para que sigamos adelante, mostrandonos tu amor y la bonita energia que llevas dentro, esa energía que te caracterísa.
+Nunca dejes que se apague ese fuego que llevas dentro, que aunque la tormenta sea muy fuerte, sigue brillando y acabando con cualquierobtaculo que se interponga. Te amo mucho mamita y se que las cosas para nosotros van a mejorar si estamos juntos. 💖`;
+
+let i = 0;
+let corazonesInterval;
+
+function abrirMensaje() {
+    document.getElementById("mensajeBox").style.display = "flex";
+    const texto = document.getElementById("textoMensaje");
+    texto.innerHTML = "";
+    i = 0;
+    escribirTexto();
+    corazonesInterval = setInterval(crearCorazon, 300);
+}
+
+function escribirTexto() {
+    if (i < mensajeCompleto.length) {
+        textoMensaje.innerHTML += mensajeCompleto.charAt(i) === "\n" ? "<br>" : mensajeCompleto.charAt(i);
+        i++;
+        setTimeout(escribirTexto, 30);
+    }
+}
+
+function cerrarMensaje() {
+    document.getElementById("mensajeBox").style.display = "none";
+    clearInterval(corazonesInterval);
+}
+
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.className = "corazon";
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(corazon);
+    setTimeout(() => corazon.remove(), 6000);
+}
+
+/* 📸 GALERÍA */
+const fotos = ["mami1.jpg","mami2.jpg","mami3.jpg","mami4.jpg"];
+let indice = 0;
+setInterval(() => {
+    indice = (indice + 1) % fotos.length;
+    document.getElementById("fotoGaleria").src = fotos[indice];
+}, 4000);
+
+/* 🔔 NOTIFICACIÓN */
+function mostrarSorpresa() {
+    document.getElementById("textoNotificacion").innerText =
+    "Mujer virtuosa, ¿quién la hallará? Porque su estima sobrepasa largamente a la de las piedras preciosas. Proverbios 31:10 ✨";
+    document.getElementById("notificacion").style.display = "block";
+    setTimeout(cerrarNotificacion, 7000);
+}
+
+function cerrarNotificacion() {
+    document.getElementById("notificacion").style.display = "none";
+}
+</script>
+
+</body>
+</html>
+
+
